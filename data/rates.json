@@ -1,7 +1,7 @@
 {
   "inflation": {
-    "value": 4.1,
-    "period": "2026-09",
+    "value": 3.5,
+    "period": "2026-10",
     "source": "GUS",
     "url": "https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/wskazniki-cen-towarow-i-uslug-konsumpcyjnych-pot-inflacja-/"
   },
@@ -58,5 +58,5 @@
     "source": "Ministerstwo Finansów",
     "url": "https://www.gov.pl/web/finanse/biezaca-oferta2"
   },
-  "updated": "2026-11-04"
+  "updated": "2026-11-13"
 }
