@@ -5,7 +5,7 @@
   - GUS, API SDP: wskaźnik cen towarów i usług konsumpcyjnych r/r (inflacja CPI)
   - NBP: stopy procentowe (stopy_procentowe.xml)
   - Ministerstwo Finansów: bieżąca oferta obligacji oszczędnościowych
-  - GPW Benchmark: stawki WIBOR 3M i 6M (tabela danych opóźnionych o dwa dni robocze)
+  - GPW Benchmark: stawki WIBOR 3M i 6M (tabela danych opóźnionych o jeden dzień roboczy)
 
 Każde źródło jest pobierane osobno. Gdy jedno zawiedzie albo zwróci wartość
 spoza rozsądnego zakresu, w pliku zostaje poprzednia wartość z jej datą.
