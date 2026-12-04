@@ -58,5 +58,12 @@
     "source": "Ministerstwo Finansów",
     "url": "https://www.gov.pl/web/finanse/biezaca-oferta2"
   },
-  "updated": "2026-11-13"
+  "updated": "2026-12-04",
+  "wibor": {
+    "m3": 3.89,
+    "m6": 3.97,
+    "date": "2026-12-02",
+    "source": "GPW Benchmark",
+    "url": "https://www.gpwbenchmark.pl/dane-opoznione"
+  }
 }

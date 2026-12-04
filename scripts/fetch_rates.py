@@ -5,6 +5,7 @@
   - GUS, API SDP: wskaźnik cen towarów i usług konsumpcyjnych r/r (inflacja CPI)
   - NBP: stopy procentowe (stopy_procentowe.xml)
   - Ministerstwo Finansów: bieżąca oferta obligacji oszczędnościowych
+  - GPW Benchmark: stawki WIBOR 3M i 6M (tabela danych opóźnionych o dwa dni robocze)
 
 Każde źródło jest pobierane osobno. Gdy jedno zawiedzie albo zwróci wartość
 spoza rozsądnego zakresu, w pliku zostaje poprzednia wartość z jej datą.
@@ -14,9 +15,11 @@ from __future__ import annotations
 
 import datetime as dt
 import html
+import http.client
 import json
 import re
 import sys
+import time
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -24,6 +27,8 @@ from pathlib import Path
 # ─── Constants ───
 OUT_PATH = Path(__file__).resolve().parent.parent / "data" / "rates.json"
 TIMEOUT_S = 30
+ATTEMPTS = 3
+RETRY_PAUSE_S = 2
 USER_AGENT = "fin-edu-rates/1.0 (+https://github.com/workszop/fin-edu)"
 GUS_CPI_URL = "https://api-sdp.stat.gov.pl/api/indicators/indicator-data-indicator?id-wskaznik=2728&id-rok={year}&lang=pl"
 GUS_CPI_PAGE = "https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/wskazniki-cen-towarow-i-uslug-konsumpcyjnych-pot-inflacja-/"
@@ -31,6 +36,8 @@ GUS_FIRST_MONTH_PERIOD = 247  # id-okres 247 = styczeń, 258 = grudzień
 NBP_URL = "https://static.nbp.pl/dane/stopy/stopy_procentowe.xml"
 NBP_PAGE = "https://nbp.pl/polityka-pieniezna/decyzje-rpp/podstawowe-stopy-procentowe-nbp/"
 MF_URL = "https://www.gov.pl/web/finanse/biezaca-oferta2"
+WIBOR_URL = "https://www.gpwbenchmark.pl/dane-opoznione"
+WIBOR_TENORS = (("m3", "3M"), ("m6", "6M"))
 BOND_SYMBOLS = ("OTS", "ROR", "DOR", "TOS", "COI", "EDO", "ROS", "ROD")
 FIXED_BONDS = ("OTS", "TOS")
 PL_MONTHS = {"styczeń": 1, "luty": 2, "marzec": 3, "kwiecień": 4, "maj": 5, "czerwiec": 6, "lipiec": 7,
@@ -40,13 +47,20 @@ RANGE_INFLATION = (-5.0, 30.0)
 RANGE_NBP = (0.0, 25.0)
 RANGE_BOND = (0.0, 20.0)
 RANGE_MARGIN = (0.0, 5.0)
+RANGE_WIBOR = (0.0, 30.0)
 
 
 # ─── Helpers ───
 def get(url: str) -> bytes:
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"})
-    with urllib.request.urlopen(req, timeout=TIMEOUT_S) as res:
-        return res.read()
+    for attempt in range(1, ATTEMPTS + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=TIMEOUT_S) as res:
+                return res.read()
+        except (OSError, http.client.HTTPException):  # zerwane połączenie, timeout, niepełna odpowiedź
+            if attempt == ATTEMPTS:
+                raise
+            time.sleep(RETRY_PAUSE_S * attempt)
 
 
 def pl_num(s: str) -> float:
@@ -131,19 +145,43 @@ def fetch_bonds() -> dict:
     return {"offer": offer, "items": items, "source": "Ministerstwo Finansów", "url": MF_URL}
 
 
+def fetch_wibor() -> dict:
+    """Najnowszy wiersz tabeli WIBID/WIBOR. Kolumny bierzemy z nagłówków, nie z pozycji."""
+    page = re.sub(r"(?s)<!--.*?-->", "", get(WIBOR_URL).decode("utf-8", "replace"))
+    rows = [[html.unescape(re.sub(r"<[^>]+>", "", c)).strip()
+             for c in re.findall(r"(?is)<t[dh]\b[^>]*>(.*?)</t[dh]>", tr)]
+            for tr in re.findall(r"(?is)<tr\b[^>]*>(.*?)</tr>", page)]
+    spans = re.findall(r'(?is)<th\b[^>]*colspan="(\d+)"[^>]*>\s*(WIBID|WIBOR)\s*</th>', page)
+    head = next((r for r in rows if r and r[0].startswith("Data")), None)
+    if not head or [name for _, name in spans] != ["WIBID", "WIBOR"]:
+        raise ValueError("GPW Benchmark: nieznany układ tabeli")
+    start = 1 + int(spans[0][0])
+    labels = head[start:start + int(spans[1][0])]
+    for row in rows:
+        if len(row) != len(head) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", row[0]):
+            continue
+        dt.date.fromisoformat(row[0])
+        cells = dict(zip(labels, row[start:]))
+        out = {key: in_range(pl_num(cells[label]), RANGE_WIBOR, "WIBOR " + label) for key, label in WIBOR_TENORS}
+        return {**out, "date": row[0], "source": "GPW Benchmark", "url": WIBOR_URL}
+    raise ValueError("GPW Benchmark: brak wiersza z datą")
+
+
 # ─── Main ───
 def main() -> int:
     today = dt.date.today()
     old = json.loads(OUT_PATH.read_text("utf-8")) if OUT_PATH.exists() else {}
     new = dict(old)
     errors = []
-    for key, fn in (("inflation", lambda: fetch_inflation(today)), ("nbp", fetch_nbp), ("bonds", fetch_bonds)):
+    sources = (("inflation", lambda: fetch_inflation(today)), ("nbp", fetch_nbp), ("bonds", fetch_bonds),
+               ("wibor", fetch_wibor))
+    for key, fn in sources:
         try:
             new[key] = fn()
         except Exception as e:  # noqa: BLE001 - każde źródło może zawieść inaczej
             errors.append(f"{key}: {e}")
             print(f"WARN {key}: {e}", file=sys.stderr)
-    if len(errors) == 3 and not old:
+    if len(errors) == len(sources) and not old:
         return 1
     strip = lambda d: {k: v for k, v in d.items() if k != "updated"}
     if strip(new) != strip(old) or not old:

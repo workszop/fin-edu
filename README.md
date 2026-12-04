@@ -18,6 +18,6 @@ Otwórz `index.html` w przeglądarce. Nie wymaga instalacji ani serwera. Ikony L
 
 ## Aktualne dane
 
-Aplikacja pokazuje bieżącą inflację (GUS, API SDP), stopę referencyjną NBP i oprocentowanie obligacji z oferty Ministerstwa Finansów, zawsze z datą, której dotyczą. Dane zapisuje plik `data/rates.json`, który codziennie odświeża workflow `.github/workflows/rates.yml` (skrypt `scripts/fetch_rates.py`, sama biblioteka standardowa Pythona). Ręcznie: `python3 scripts/fetch_rates.py`. Gdy plik się nie wczyta (np. po otwarciu `index.html` z dysku), aplikacja używa kopii zapisanej w kodzie i wyraźnie to zaznacza.
+Aplikacja pokazuje bieżącą inflację (GUS, API SDP), stopę referencyjną NBP, oprocentowanie obligacji z oferty Ministerstwa Finansów i stawki WIBOR 3M i 6M (GPW Benchmark, dane opóźnione o dwa dni robocze), zawsze z datą, której dotyczą. W lekcji o kredytach przykład „Mieszkanie” i słupki rat liczą się na stopie WIBOR 3M + przykładowa marża 2 pkt proc. Dane zapisuje plik `data/rates.json`, który codziennie odświeża workflow `.github/workflows/rates.yml` (skrypt `scripts/fetch_rates.py`, sama biblioteka standardowa Pythona). Ręcznie: `python3 scripts/fetch_rates.py`. Gdy plik się nie wczyta (np. po otwarciu `index.html` z dysku), aplikacja używa kopii zapisanej w kodzie i wyraźnie to zaznacza.
 
 Materiał edukacyjny, nie porada inwestycyjna. Modele są uproszczone, a parametry przykładowe.

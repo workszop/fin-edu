@@ -1381,6 +1381,7 @@ footer p { color: var(--ink-3); font-size: var(--body-sm); }
     <div class="lesson-head">
       <div class="lesson-title"><span class="badge badge-lg"><i data-lucide="credit-card" class="ic" aria-hidden="true"></i></span><h1 class="app-title">Kredyty: ile naprawdę kosztuje pożyczka</h1></div>
       <p class="lead">Kredyt pozwala kupić coś dziś i zapłacić później. To „później” prawie zawsze kosztuje więcej, a czasem dużo więcej.</p>
+      <p class="live" id="live-wibor" data-origin="pending" aria-live="polite"></p>
     </div>
     <div class="band">
     <div class="split">
@@ -1399,7 +1400,7 @@ footer p { color: var(--ink-3); font-size: var(--body-sm); }
           <div class="row-head"><span class="badge"><i data-lucide="chart-line" class="ic" aria-hidden="true"></i></span><h3>Raty równe czy malejące?</h3></div>
           <p>Malejące szybciej spłacają kapitał, więc odsetki naliczają się od coraz mniejszej kwoty: łącznie płacisz mniej, ale pierwsze raty są wyższe.</p>
           <div class="mini" id="m-rata" data-type="rowne" data-rata="" data-odsetki="" data-total="">
-            <p class="mini-note">400 000 zł, 25 lat, 7,5%. Słupek: pierwsza rata roku, w zł.</p>
+            <p class="mini-note"><span id="rata-note">400 000 zł, 25 lat.</span> Słupek: pierwsza rata roku, w zł.</p>
             <div class="btns"><button type="button" data-type="rowne" aria-pressed="true">Raty równe</button><button type="button" data-type="malejace" aria-pressed="false">Raty malejące</button></div>
             <div class="rbars" role="group" aria-label="Rata nr 1, 109 i 289">
               <div class="rcol"><b class="rnum" data-v="rata"></b><div class="rtrack"><div class="rstack"><span data-part="odsetki"></span><span data-part="kapital"></span></div></div><span class="rlab">Rok 1</span><span class="rint"><span class="sr-only">odsetki </span><span data-v="odsetki"></span></span></div>
@@ -1428,10 +1429,11 @@ footer p { color: var(--ink-3); font-size: var(--body-sm); }
               <button class="chip" type="button" data-p="tel" aria-pressed="false">Telefon „0%”</button>
               <button class="chip" type="button" data-p="chwil" aria-pressed="false">Szybka pożyczka</button>
             </div>
+            <p class="mini-note" id="kr-src" aria-live="polite"></p>
             <div class="controls">
               <div class="ctl"><label for="kr-amt">Pożyczasz (zł)</label><span class="val"></span><input type="number" id="kr-amt" min="100" max="3000000" step="100" value="400000" inputmode="numeric"></div>
               <div class="ctl"><label for="kr-n">Okres spłaty</label><output id="kr-n-o"></output><input type="range" id="kr-n" min="3" max="360" step="1" value="300" data-out="mies"></div>
-              <div class="ctl"><label for="kr-rate">Oprocentowanie roczne</label><output id="kr-rate-o"></output><input type="range" id="kr-rate" min="0" max="25" step="0.1" value="7.5" data-out="pct"></div>
+              <div class="ctl"><label for="kr-rate">Oprocentowanie roczne</label><output id="kr-rate-o"></output><input type="range" id="kr-rate" min="0" max="25" step="0.1" value="5.9" data-out="pct" data-live="home-rate"></div>
               <div class="ctl"><label for="kr-fee">Prowizja</label><output id="kr-fee-o"></output><input type="range" id="kr-fee" min="0" max="30" step="0.5" value="0" data-out="pct"></div>
               <div class="ctl"><label for="kr-type">Rodzaj rat</label><span class="val"></span>
                 <select id="kr-type"><option value="rowne">Równe</option><option value="malejace">Malejące</option></select></div>
@@ -1535,7 +1537,7 @@ footer p { color: var(--ink-3); font-size: var(--body-sm); }
         <article class="term" id="g-recesja" data-terms="recesja spowolnienie gospodarka pkb"><div class="row-head"><span class="badge"><i data-lucide="factory" class="ic" aria-hidden="true"></i></span><h3>Recesja</h3></div><p>Okres, w którym gospodarka się kurczy: firmy produkują i sprzedają mniej, rośnie bezrobocie. Zbyt wysokie stopy procentowe mogą zbić inflację, ale też wywołać recesję.</p><p class="see"><a href="#stopy">Lekcja: stopy procentowe →</a></p></article>
         <article class="term" id="g-rrso" data-terms="rrso koszt kredytu prowizja"><div class="row-head"><span class="badge"><i data-lucide="search" class="ic" aria-hidden="true"></i></span><h3>RRSO</h3></div><p>Rzeczywista roczna stopa oprocentowania. Pokazuje całkowity koszt kredytu w skali roku: odsetki oraz prowizje, ubezpieczenia i inne opłaty. Porównując oferty, patrz na RRSO, a nie na samo oprocentowanie.</p><p class="see"><a href="#kredyty">Lekcja: kredyty →</a></p></article>
         <article class="term" id="g-stopa-referencyjna" data-terms="stopa referencyjna nbp rpp stopy procentowe bank centralny"><div class="row-head"><span class="badge"><i data-lucide="gauge" class="ic" aria-hidden="true"></i></span><h3>Stopa referencyjna NBP</h3></div><p>Główna stopa procentowa w Polsce. Ustala ją Rada Polityki Pieniężnej. Od niej zależy oprocentowanie lokat, kredytów i obligacji ROR oraz DOR. Gdy RPP podnosi stopy, pożyczanie drożeje, a inflacja zwykle zwalnia.</p><p class="ex" id="g-nbp-live">Sprawdzisz ją na stronie nbp.pl.</p><p class="see"><a href="#stopy">Lekcja: stopy procentowe →</a></p></article>
-        <article class="term" id="g-wibor" data-terms="wibor kredyt wskaźnik"><div class="row-head"><span class="badge"><i data-lucide="building-2" class="ic" aria-hidden="true"></i></span><h3>WIBOR</h3></div><p>Wskaźnik pokazujący, ile kosztuje pożyczanie pieniędzy między bankami. Oprocentowanie wielu kredytów o zmiennej stopie to WIBOR plus marża banku, więc gdy WIBOR rośnie, rosną raty.</p><p class="see"><a href="#kredyty">Lekcja: kredyty →</a></p></article>
+        <article class="term" id="g-wibor" data-terms="wibor kredyt wskaźnik"><div class="row-head"><span class="badge"><i data-lucide="building-2" class="ic" aria-hidden="true"></i></span><h3>WIBOR</h3></div><p>Wskaźnik pokazujący, ile kosztuje pożyczanie pieniędzy między bankami. Oprocentowanie wielu kredytów o zmiennej stopie to WIBOR plus marża banku, więc gdy WIBOR rośnie, rosną raty. Dopisek 3M albo 6M oznacza pożyczkę na 3 albo 6 miesięcy.</p><p class="ex" id="g-wibor-live">Sprawdzisz go na stronie gpwbenchmark.pl.</p><p class="see"><a href="#kredyty">Lekcja: kredyty →</a></p></article>
         <article class="term" id="g-wykup" data-terms="wykup termin wykupu"><div class="row-head"><span class="badge"><i data-lucide="calendar-check" class="ic" aria-hidden="true"></i></span><h3>Wykup</h3></div><p>Dzień, w którym emitent oddaje pieniądze za obligację: nominał i należne odsetki. Obligacje detaliczne możesz też zamienić przy wykupie na nowe, trochę taniej niż 100 zł.</p><p class="see"><a href="#obligacje">Lekcja: obligacje →</a></p></article>
         <article class="term" id="g-wykup-przedterminowy" data-terms="wykup przedterminowy wcześniejszy opłata"><div class="row-head"><span class="badge"><i data-lucide="door-open" class="ic" aria-hidden="true"></i></span><h3>Wykup przedterminowy</h3></div><p>Oddanie obligacji przed końcem jej okresu. Pieniądze odzyskasz, ale z odsetek potrącona zostanie opłata, np. 3 zł od każdej obligacji EDO kupionej od września 2024 r.</p><p class="see"><a href="#obligacje">Lekcja: obligacje →</a></p></article>
         <p class="gloss-empty" id="g-empty" hidden>Nie ma takiego hasła. Spróbuj innego słowa.</p>
@@ -1546,7 +1548,7 @@ footer p { color: var(--ink-3); font-size: var(--body-sm); }
 </main>
 
 <footer>
-    <p>Materiał edukacyjny, nie porada inwestycyjna. Symulacje są uproszczone, a parametry przykładowe. Dane historyczne o inflacji: GUS (średnioroczny wskaźnik CPI). Aktualne dane pobieramy codziennie z GUS (inflacja), NBP (stopy procentowe) i Ministerstwa Finansów (oferta obligacji); przy każdej liczbie podajemy, z jakiego dnia lub miesiąca pochodzi. <span id="live-foot"></span></p>
+    <p>Materiał edukacyjny, nie porada inwestycyjna. Symulacje są uproszczone, a parametry przykładowe. Dane historyczne o inflacji: GUS (średnioroczny wskaźnik CPI). Aktualne dane pobieramy codziennie z GUS (inflacja), NBP (stopy procentowe), Ministerstwa Finansów (oferta obligacji) i GPW Benchmark (WIBOR, z opóźnieniem dwóch dni roboczych); przy każdej liczbie podajemy, z jakiego dnia lub miesiąca pochodzi. <span id="live-foot"></span></p>
 </footer>
 
 <script>
@@ -2376,8 +2378,19 @@ $('#st-years').addEventListener('input', () => { updStocks(); clearTimeout(mcTim
 $('#st-roll').addEventListener('click', () => { seed = (Math.random() * 2 ** 31) | 0; updStocks(); updDiv(); });
 
 /* ================= KREDYTY ================= */
+/* Kredyt na mieszkanie = aktualny WIBOR 3M (GPW Benchmark) + przykładowa marża banku. Suwak ma krok 0,1, stąd zaokrąglenie. */
+const HOME_MARGIN_PP = 2;
+function curWibor() { return (RATES.data && RATES.data.wibor) || cleanRates(RATES_FALLBACK).wibor; }
+function homeRate() { return Math.round((curWibor().m3 + HOME_MARGIN_PP) * 10) / 10; }
+const homePressed = () => $('#kr-presets button[data-p="dom"]').getAttribute('aria-pressed') === 'true';
+function homeNote() {
+  const w = curWibor(), exact = w.m3 + HOME_MARGIN_PP, shown = homeRate();
+  const saved = RATES.origin === 'fallback' ? ', zapisana w aplikacji' : '';
+  return `WIBOR 3M <b>${pc(w.m3, 2)}</b> (GPW Benchmark, stawka z ${fmtDay(w.date)}${saved}) + przykładowa marża banku ${pc(HOME_MARGIN_PP, 0).replace('%', ' pkt proc.')} = <b>${pc(exact, 2)}</b>` +
+    (Math.abs(exact - shown) > 1e-9 ? `, w obliczeniach ${pc(shown)}` : '');
+}
 const PRESETS = {
-  dom: { amt: 400000, n: 300, rate: 7.5, fee: 0, type: 'rowne', inc: 9000 },
+  dom: { amt: 400000, n: 300, get rate() { return homeRate(); }, fee: 0, type: 'rowne', inc: 9000 },
   auto: { amt: 40000, n: 48, rate: 11, fee: 4, type: 'rowne', inc: 6000 },
   tel: { amt: 3000, n: 20, rate: 0, fee: 0, type: 'rowne', inc: 4000 },
   chwil: { amt: 2000, n: 6, rate: 18, fee: 20, type: 'rowne', inc: 3500 }
@@ -2411,6 +2424,8 @@ function updLoan() {
   const R = rrso(K - feeZl, rows.map((r) => r.pay));
   const first = rows[0].pay, last = rows[n - 1].pay;
   KR = { K, n, rate, type, inc, first };
+  const src = $('#kr-src'); src.hidden = !homePressed();
+  src.innerHTML = src.hidden ? '' : 'Przykład „Mieszkanie”: ' + homeNote() + '.';
   $('#kr-rata-k').textContent = type === 'rowne' ? 'Rata miesięczna' : 'Pierwsza rata';
   $('#kr-rata').textContent = zl2(first);
   $('#kr-rata-s').textContent = type === 'rowne' ? `${n} równych rat` : `ostatnia: ${zl2(last)}`;
@@ -2455,17 +2470,24 @@ $('#kr-presets').addEventListener('click', (e) => {
   $$('#kr-presets button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
   $('#kr-amt').value = p.amt; setVal('kr-n', p.n); setVal('kr-rate', p.rate); setVal('kr-fee', p.fee); setVal('kr-inc', p.inc);
   $('#kr-type').value = p.type;
+  delete $('#kr-rate').dataset.touched;
   updLoan();
 });
 
 /* ----- mini: raty równe i malejące, rata nr 1, 109 i 289 w jednej skali ----- */
-const RATA = { amt: 400000, n: 300, rate: 7.5, picks: [1, 109, 289] };
+const RATA = { amt: 400000, n: 300, picks: [1, 109, 289], draw: null };
+/* Stopa jak w przykładzie „Mieszkanie”: WIBOR 3M + marża. Rysuje updRata(), gdy dane są gotowe. */
+function updRata() { if (RATA.draw) RATA.draw(); }
 mini('m-rata', (el) => {
-  const rows = { rowne: schedule(RATA.amt, RATA.n, RATA.rate, 'rowne'), malejace: schedule(RATA.amt, RATA.n, RATA.rate, 'malejace') };
+  let rows = null, max = 1;
   const sample = (t) => RATA.picks.map((k) => rows[t][k - 1]);
-  const max = Math.max(...Object.keys(rows).flatMap((t) => sample(t).map((r) => r.pay))); /* 100% = najwyższa rata w obu trybach */
   const cols = $$('.rcol', el), btns = $$('.btns button', el), out = $('#rata-out', el);
   const render = (type) => {
+    const rate = homeRate();
+    rows = { rowne: schedule(RATA.amt, RATA.n, rate, 'rowne'), malejace: schedule(RATA.amt, RATA.n, rate, 'malejace') };
+    max = Math.max(...Object.keys(rows).flatMap((t) => sample(t).map((r) => r.pay))); /* 100% = najwyższa rata w obu trybach */
+    el.dataset.rate = rate;
+    $('#rata-note').innerHTML = `${zl(RATA.amt)}, ${RATA.n / 12} lat, <b>${pc(rate)}</b>: WIBOR 3M ${pc(curWibor().m3, 2)} + przykładowa marża banku ${HOME_MARGIN_PP} pkt proc.`;
     const pick = sample(type);
     const total = rows[type].reduce((a, r) => a + r.int, 0);
     el.dataset.type = type;
@@ -2483,7 +2505,7 @@ mini('m-rata', (el) => {
     out.innerHTML = '<span>Odsetki razem <b>' + zl(total) + '</b></span>';
   };
   btns.forEach((b) => b.addEventListener('click', () => render(b.dataset.type)));
-  render('rowne');
+  RATA.draw = () => render(el.dataset.type);
 });
 
 /* ----- mini: telefon „0%” na raty, RRSO policzone tą samą bisekcją co w labie ----- */
@@ -2502,15 +2524,16 @@ mini('m-zero', (el) => {
   render(false);
 });
 
-/* ================= aktualne dane: data/rates.json (codziennie z GUS, NBP i MF) ================= */
+/* ================= aktualne dane: data/rates.json (codziennie z GUS, NBP, MF i GPW Benchmark) ================= */
 const RATES_URL = 'data/rates.json';
 const RATES_TIMEOUT_MS = 6000;
 /* Kopia z dnia wdrożenia: używana, gdy plik się nie wczyta (np. otwarcie z dysku). */
-const RATES_FALLBACK = {"inflation":{"value":4.1,"period":"2026-09","source":"GUS"},"nbp":{"source":"NBP","ref":3.75,"lombard":4.25,"deposit":3.25,"since":"2026-03-05"},"bonds":{"offer":"2026-11","items":{"OTS":{"series":"OTS0227","rate":2.0},"ROR":{"series":"ROR1127","first":4.0,"margin":0.0},"DOR":{"series":"DOR1128","first":4.15,"margin":0.15},"TOS":{"series":"TOS1129","rate":4.4},"COI":{"series":"COI1130","first":4.75,"margin":1.5},"EDO":{"series":"EDO1136","first":5.35,"margin":2.0},"ROS":{"series":"ROS1132","first":5.0,"margin":2.0},"ROD":{"series":"ROD1138","first":5.6,"margin":2.5}},"source":"Ministerstwo Finansów"},"updated":"2026-11-04"};
+const RATES_FALLBACK = {"inflation":{"value":4.1,"period":"2026-09","source":"GUS"},"nbp":{"source":"NBP","ref":3.75,"lombard":4.25,"deposit":3.25,"since":"2026-03-05"},"bonds":{"offer":"2026-11","items":{"OTS":{"series":"OTS0227","rate":2.0},"ROR":{"series":"ROR1127","first":4.0,"margin":0.0},"DOR":{"series":"DOR1128","first":4.15,"margin":0.15},"TOS":{"series":"TOS1129","rate":4.4},"COI":{"series":"COI1130","first":4.75,"margin":1.5},"EDO":{"series":"EDO1136","first":5.35,"margin":2.0},"ROS":{"series":"ROS1132","first":5.0,"margin":2.0},"ROD":{"series":"ROD1138","first":5.6,"margin":2.5}},"source":"Ministerstwo Finansów"},"wibor":{"m3":3.89,"m6":3.97,"date":"2026-12-02","source":"GPW Benchmark"},"updated":"2026-11-04"};
 const RATES_LINKS = {
   inflation: 'https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/wskazniki-cen-towarow-i-uslug-konsumpcyjnych-pot-inflacja-/',
   nbp: 'https://nbp.pl/polityka-pieniezna/decyzje-rpp/podstawowe-stopy-procentowe-nbp/',
-  bonds: 'https://www.obligacjeskarbowe.pl/'
+  bonds: 'https://www.obligacjeskarbowe.pl/',
+  wibor: 'https://www.gpwbenchmark.pl/dane-opoznione'
 };
 const MONTHS_NOM = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lipiec', 'sierpień', 'wrzesień', 'październik', 'listopad', 'grudzień'];
 const MONTHS_GEN = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
@@ -2528,7 +2551,7 @@ function fmtDay(s) { return +s.slice(8, 10) + ' ' + MONTHS_GEN[+s.slice(5, 7) - 
 function cleanRates(d) {
   if (!d || typeof d !== 'object') return null;
   const out = {};
-  const i = d.inflation, n = d.nbp, b = d.bonds;
+  const i = d.inflation, n = d.nbp, b = d.bonds, w = d.wibor;
   if (i && num(i.value, -5, 30) && ym(i.period)) out.inflation = { value: i.value, period: i.period };
   if (n && num(n.ref, 0, 25) && ymd(n.since)) out.nbp = { ref: n.ref, since: n.since };
   if (b && ym(b.offer) && b.items && typeof b.items === 'object') {
@@ -2539,8 +2562,9 @@ function cleanRates(d) {
     });
     if (Object.keys(items).length) out.bonds = { offer: b.offer, items };
   }
+  if (w && num(w.m3, 0, 30) && num(w.m6, 0, 30) && ymd(w.date)) out.wibor = { m3: w.m3, m6: w.m6, date: w.date };
   if (ymd(d.updated)) out.updated = d.updated;
-  return out.inflation || out.nbp || out.bonds ? out : null;
+  return out.inflation || out.nbp || out.bonds || out.wibor ? out : null;
 }
 const BOND_INFO_KEYS = ['OTS', 'ROR', 'DOR', 'TOS', 'COI', 'EDO', 'ROS', 'ROD'];
 function srcTag(key, text) {
@@ -2560,7 +2584,7 @@ function bondNow(k, x) {
   return `<b>${pc(x.first, 2)}</b>${BOND_FIRST[k]}, potem ${BOND_BASE[k]} + ${pc(x.margin, 2)}`;
 }
 function applyRates() {
-  const d = RATES.data || {}, i = d.inflation, n = d.nbp, b = d.bonds;
+  const d = RATES.data || {}, i = d.inflation, n = d.nbp, b = d.bonds, w = d.wibor;
   const infHtml = i && `Inflacja w Polsce: <b>${pc(i.value)}</b> rok do roku ${srcTag('inflation', 'GUS, dane za ' + fmtMonth(i.period))}`;
   const nbpHtml = n && `Stopa referencyjna NBP: <b>${pc(n.ref, 2)}</b> ${srcTag('nbp', 'NBP, obowiązuje od ' + fmtDay(n.since))}`;
   setLive('live-inf', 'inflation', infHtml, i && i.value, i && i.period);
@@ -2568,6 +2592,7 @@ function applyRates() {
   setLive('live-nbp', 'nbp', nbpHtml, n && n.ref, n && n.since);
   setLive('live-nbp2', 'nbp', nbpHtml, n && n.ref, n && n.since);
   setLive('live-inf3', 'inflation', infHtml, i && i.value, i && i.period);
+  setLive('live-wibor', 'wibor', w && `WIBOR 3M: <b>${pc(w.m3, 2)}</b> ${srcTag('wibor', 'GPW Benchmark, stawka z ' + fmtDay(w.date))}`, w && w.m3, w && w.date);
   setLive('live-bonds', 'bonds', b && `Kolumna „Teraz w ofercie”: oferta na <b>${fmtMonth(b.offer)}</b> ${srcTag('bonds', 'Ministerstwo Finansów, oprocentowanie zmienia się co miesiąc')}`, null, b && b.offer);
   $$('#bond-all td[data-now]').forEach((td) => {
     const x = b && b.items[td.dataset.now];
@@ -2583,11 +2608,12 @@ function applyRates() {
   }
   if (i) $('#g-inf-live').innerHTML = `Ostatni odczyt: <b>${pc(i.value)}</b> rok do roku (GUS, ${fmtMonth(i.period)}). Cel NBP to 2,5%, z tolerancją 1 pkt proc.`;
   if (n) $('#g-nbp-live').innerHTML = `Teraz: <b>${pc(n.ref, 2)}</b>, obowiązuje od ${fmtDay(n.since)} (NBP).`;
+  if (w) $('#g-wibor-live').innerHTML = `Teraz: WIBOR 3M <b>${pc(w.m3, 2)}</b>, WIBOR 6M <b>${pc(w.m6, 2)}</b> (GPW Benchmark, stawki z ${fmtDay(w.date)}).`;
   $('#live-foot').textContent = RATES.origin === 'live'
     ? (d.updated ? `Ostatnia zmiana danych: ${fmtDay(d.updated)}.` : '')
     : `Nie udało się pobrać świeżych danych, pokazujemy zapisane w aplikacji (z ${fmtDay(d.updated || '2026-11-04')}).`;
   document.body.dataset.rates = RATES.origin;
-  labelScen(); updBond(); liveDefaults(); updSav();
+  labelScen(); updBond(); liveDefaults(); updSav(); updRata(); updLoan();
 }
 async function loadRates() {
   let data = null;
@@ -2607,11 +2633,13 @@ $('#bd-offer').addEventListener('click', () => {
   updBond();
 });
 
-/* Suwaki z data-live="inflation" startują od obecnej inflacji (GUS). Po ruchu użytkownika (data-touched) dane już ich nie nadpisują. */
+/* Suwaki z data-live startują od aktualnych danych: "inflation" od inflacji (GUS), "home-rate" od WIBOR 3M + marża (tylko w przykładzie „Mieszkanie”).
+   Po ruchu użytkownika (data-touched) dane już ich nie nadpisują. */
 function liveDefaults() {
-  const v = curInflation().value;
-  $$('input[data-live="inflation"]').forEach((inp) => {
-    if (inp.dataset.touched) return;
+  $$('input[data-live]').forEach((inp) => {
+    const home = inp.dataset.live === 'home-rate';
+    if (inp.dataset.touched || (home && !homePressed())) return;
+    const v = home ? homeRate() : curInflation().value;
     setVal(inp.id, clamp(v, +inp.min, +inp.max));
     inp.dataset.liveValue = v;
   });
@@ -2672,7 +2700,7 @@ function route() {
 window.addEventListener('hashchange', route);
 
 /* ================= start ================= */
-liveDefaults(); updHero(); updInf(); drawHist(); gReset(); updSav(); updBond(); updSeesaw(); updStocks(); updDiv(); runMC(); updLoan(); labelScen();
+liveDefaults(); updHero(); updInf(); drawHist(); gReset(); updSav(); updBond(); updSeesaw(); updStocks(); updDiv(); runMC(); updRata(); updLoan(); labelScen();
 loadRates();
 route();
 addEventListener('load', () => icons());
